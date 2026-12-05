@@ -59,7 +59,7 @@ $("clear-picks").onclick = () => {
   updatePicker();
 };
 $("download-picks").onclick = async () => {
-  const sources = data.images.filter(photo => selectedIds.has(String(photo.id))).map(photo => photo.src);
+  const sources = data.images.filter(photo => selectedIds.has(String(photo.id))).map(photo => photo.preview || photo.src);
   if (!sources.length || downloading) return;
   downloading = true;
   updatePicker("正在准备下载…");

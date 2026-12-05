@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 let data;
+const selectedIds = new Set();
 const memory = "hotpot-draw";
 let last;
 try { last = JSON.parse(sessionStorage.getItem(memory)); } catch {}
@@ -17,7 +18,12 @@ function draw() {
   $("title").textContent = data.name;
   $("review").textContent = data.copy[slot];
   $("copy").textContent = "复制文案";
-  $("count").textContent = n ? n + " 张" : "请上传至少 2 张";
+  showPhotos(photos);
+  $("info").textContent = "";
+}
+
+function showPhotos(photos) {
+  $("count").textContent = photos.length ? photos.length + " 张" : "暂无图片";
   $("pictures").replaceChildren(...photos.map((p,i)=>{
     const figure = document.createElement("figure");
     const img = new Image();
@@ -29,9 +35,63 @@ function draw() {
     const caption=document.createElement("figcaption");
     caption.append(a); figure.append(img,caption); return figure;
   }));
-  $("info").textContent = "";
 }
-$("draw").onclick = draw;
+
+function updatePicker() {
+  const status = $("selection-status");
+  status.textContent = selectedIds.size ? `已选择 ${selectedIds.size} 张` : "还未选择图片";
+  $("apply-picks").disabled = selectedIds.size === 0;
+  $("clear-picks").disabled = selectedIds.size === 0;
+  for (const tile of $("choices").children) {
+    tile.setAttribute("aria-pressed", String(selectedIds.has(tile.dataset.photoId)));
+  }
+}
+
+function preparePicker() {
+  $("picker").hidden = data.images.length < 2;
+  $("picker").addEventListener("toggle", () => {
+    if (!$("picker").open || $("choices").children.length) return;
+    const tiles = data.images.map((photo, index) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.dataset.photoId = String(photo.id);
+      tile.setAttribute("aria-label", photo.alt || `图片 ${index + 1}`);
+      const thumb = document.createElement("img");
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      thumb.src = /^\.\/d\/\d+\.jpg$/.test(photo.src) ? photo.src.replace(".jpg", "-small.jpg") : photo.src;
+      const check = document.createElement("span");
+      check.textContent = "✓";
+      check.setAttribute("aria-hidden", "true");
+      tile.append(thumb, check);
+      tile.onclick = () => {
+        const id = tile.dataset.photoId;
+        if (!selectedIds.delete(id)) selectedIds.add(id);
+        updatePicker();
+      };
+      return tile;
+    });
+    $("choices").replaceChildren(...tiles);
+    updatePicker();
+  });
+  $("clear-picks").onclick = () => {
+    selectedIds.clear();
+    updatePicker();
+  };
+  $("apply-picks").onclick = () => {
+    const picked = data.images.filter(photo => selectedIds.has(String(photo.id)));
+    if (!picked.length) return;
+    showPhotos(picked);
+    $("picker").open = false;
+    $("pictures").scrollIntoView({block:"nearest"});
+  };
+}
+
+$("draw").onclick = () => {
+  selectedIds.clear();
+  updatePicker();
+  draw();
+};
 $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText($("review").textContent); $("copy").textContent="已复制"; }
   catch { $("copy").textContent="请长按文案复制"; }
@@ -42,6 +102,7 @@ async function start(){
   if(typeof publishedGallery==="object"){
     data=publishedGallery;
     $("content").hidden=$("draw").hidden=false;
+    preparePicker();
     draw();
     return;
   }
@@ -53,6 +114,7 @@ async function start(){
   const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12)},key,bytes.slice(12));
   data=JSON.parse(new TextDecoder().decode(plain));
   $("content").hidden=$("draw").hidden=false;
+  preparePicker();
   draw();
 }
 start().catch(e=>{ $("info").textContent=e.name==="OperationError"?"链接不匹配，请检查完整测试链接。":e.message; });

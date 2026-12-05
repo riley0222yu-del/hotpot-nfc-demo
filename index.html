@@ -4,18 +4,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>店铺评价演示</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
 <main class="guest" id="visitor">
 <header><span class="accent"></span><div class="section-title"><h1 id="title">店铺评价演示</h1><button hidden id="draw" class="secondary redraw">换一组</button></div></header>
 <p id="info" role="status">正在打开测试页…</p>
 <div id="content" hidden>
 <section class="card"><h2>评价示例</h2><p class="review" id="review"></p><p class="hint">演示文案，请按真实体验修改。</p><button id="copy">复制文案</button></section>
-<section class="card"><div class="section-title"><h2>店铺配图</h2><span id="count"></span></div><p class="hint">火锅示例图由 AI 生成。</p><div id="pictures" class="photos"></div></section>
+<section class="card"><div class="section-title"><h2>店铺配图</h2><span id="count"></span></div><p class="hint">火锅示例图由 AI 生成。</p><div id="pictures" class="photos"></div>
+<details id="picker" class="picker">
+<summary>多选图片</summary>
+<div class="pick-actions"><p id="selection-status" role="status">还未选择图片</p><button type="button" class="secondary" id="clear-picks">清空</button></div>
+<div id="choices" class="choices"></div>
+<button type="button" id="apply-picks" disabled>使用选中图片</button>
+</details></section>
 <a href="https://shop-review-materials.plaidbutton8.chatgpt.site/admin" class="admin-entry" id="entry">后台管理</a>
 </div>
 </main>
-<script id="gallery-data" type="application/json">{"name":"火锅店","copy":["平时吃火锅我都得调一大碗蘸料，今天就香油加点蒜，涮出来的肉已经很有味道了。","点的微辣，吃到后半场还是有点冒汗。挺香的，下次我还点这个辣度。","毛肚好吃，脆的。上桌看着挺大一盘，聊了几句就剩冰了。","本来冲着辣锅来的，结果肥牛我全涮番茄那边了。酸酸的，很开胃。","很喜欢这里土豆片的厚度，煮到边上有点糯，中间还带点脆。","酥肉刚端来先吃了两块，剩下的丢进锅里。两种吃法都好，我投干吃一票。","鸭血嫩，筷子老夹断，后来干脆拿勺捞。配红汤真好吃。","吃完才想起来拍照。虾滑和牛肉都空盘了，锅里还在捞最后几根粉。","牛油锅刚煮开那会儿最香，坐在旁边等锅开都觉得饿。","这顿最惊喜的居然是藕片。裹了红油，咬下去咔嚓一下。","跟朋友口味差得挺远，点个鸳鸯锅正好。最后两个人都跑去对面捞菜了。","红糖糍粑要趁热吃，外面脆，里面能拉得老长。","给虾滑单独留一句，能吃到虾粒，煮完还挺弹。","锅里剩点番茄汤，拿来拌饭太合适了。","我爱吃麻的，这锅吃到后面嘴唇有点麻，牛油的香味也还在。","加汤挺及时。我们光顾着聊天，回过神锅里已经添好了。","吃了一圈，最想再点的是嫩牛肉。蘸蒜泥油碟好吃。","原来贡菜这么适合涮火锅，捞出来还是脆生生的。下回可以多点一份。","刚开始觉得菜点少了，等盘子上齐，桌上一点空位也没了。两个人吃得刚刚好。","冰粉留到最后吃，一口下去凉快多了，甜度也合适。","店里挺热闹，适合约几个朋友围着锅慢慢吃。我们坐了好久，没人催。","我吃火锅就惦记最后那口宽粉，吸饱汤汁，软乎乎的，捞起来还烫嘴。","本来以为清汤那半锅会闲着，结果用来涮菌菇特别鲜。","小料台有我喜欢的折耳根，切得细细的，拌进蘸碟里很香。","这家的黄喉我喜欢，脆，又有点嚼头。","平时不太点豆皮，朋友点了一盘。卷起来蘸着汤吃，最后几块都是我捞的。","肉上得快，空盘也收得勤。桌子不算大，吃起来倒挺舒服。","还是得点个辣锅，连莴笋都涮得这么香。","牛肉丸咬开有汁，第一颗吃急了，后面都老老实实晾一会儿再吃。","一桌人各点各的，最后居然一致觉得那盘笋最好吃。嫩，还特别入味。"],"images":[{"id":"dish-0","src":"./d/0.webp","alt":"招牌红白鸳鸯锅"},{"id":"dish-1","src":"./d/1.webp","alt":"川味牛油红锅"},{"id":"dish-2","src":"./d/2.webp","alt":"浓番茄汤锅"},{"id":"dish-3","src":"./d/3.webp","alt":"山野菌汤锅"},{"id":"dish-4","src":"./d/4.webp","alt":"雪花肥牛"},{"id":"dish-5","src":"./d/5.webp","alt":"嫩切鲜牛肉"},{"id":"dish-6","src":"./d/6.webp","alt":"鲜切羊肉卷"},{"id":"dish-7","src":"./d/7.webp","alt":"脆毛肚"},{"id":"dish-8","src":"./d/8.webp","alt":"手打虾滑"},{"id":"dish-9","src":"./d/9.webp","alt":"潮汕牛肉丸"},{"id":"dish-10","src":"./d/10.webp","alt":"鲜虾"},{"id":"dish-11","src":"./d/11.webp","alt":"菌菇拼盘"},{"id":"dish-12","src":"./d/12.webp","alt":"鲜切藕片"},{"id":"dish-13","src":"./d/13.webp","alt":"娃娃菜"},{"id":"dish-14","src":"./d/14.webp","alt":"土豆片"},{"id":"dish-15","src":"./d/15.webp","alt":"冻豆腐"},{"id":"dish-16","src":"./d/16.webp","alt":"响铃卷"},{"id":"dish-17","src":"./d/17.webp","alt":"现炸小酥肉"},{"id":"dish-18","src":"./d/18.webp","alt":"红糖糍粑"},{"id":"dish-19","src":"./d/19.webp","alt":"红糖冰粉"}]}</script>
-<script src="./gallery.js" defer></script>
+<script id="gallery-data" type="application/json">{"name":"火锅店","copy":["平时吃火锅我都得调一大碗蘸料，今天就香油加点蒜，涮出来的肉已经很有味道了。","点的微辣，吃到后半场还是有点冒汗。挺香的，下次我还点这个辣度。","毛肚好吃，脆的。上桌看着挺大一盘，聊了几句就剩冰了。","本来冲着辣锅来的，结果肥牛我全涮番茄那边了。酸酸的，很开胃。","很喜欢这里土豆片的厚度，煮到边上有点糯，中间还带点脆。","酥肉刚端来先吃了两块，剩下的丢进锅里。两种吃法都好，我投干吃一票。","鸭血嫩，筷子老夹断，后来干脆拿勺捞。配红汤真好吃。","吃完才想起来拍照。虾滑和牛肉都空盘了，锅里还在捞最后几根粉。","牛油锅刚煮开那会儿最香，坐在旁边等锅开都觉得饿。","这顿最惊喜的居然是藕片。裹了红油，咬下去咔嚓一下。","跟朋友口味差得挺远，点个鸳鸯锅正好。最后两个人都跑去对面捞菜了。","红糖糍粑要趁热吃，外面脆，里面能拉得老长。","给虾滑单独留一句，能吃到虾粒，煮完还挺弹。","锅里剩点番茄汤，拿来拌饭太合适了。","我爱吃麻的，这锅吃到后面嘴唇有点麻，牛油的香味也还在。","加汤挺及时。我们光顾着聊天，回过神锅里已经添好了。","吃了一圈，最想再点的是嫩牛肉。蘸蒜泥油碟好吃。","原来贡菜这么适合涮火锅，捞出来还是脆生生的。下回可以多点一份。","刚开始觉得菜点少了，等盘子上齐，桌上一点空位也没了。两个人吃得刚刚好。","冰粉留到最后吃，一口下去凉快多了，甜度也合适。","店里挺热闹，适合约几个朋友围着锅慢慢吃。我们坐了好久，没人催。","我吃火锅就惦记最后那口宽粉，吸饱汤汁，软乎乎的，捞起来还烫嘴。","本来以为清汤那半锅会闲着，结果用来涮菌菇特别鲜。","小料台有我喜欢的折耳根，切得细细的，拌进蘸碟里很香。","这家的黄喉我喜欢，脆，又有点嚼头。","平时不太点豆皮，朋友点了一盘。卷起来蘸着汤吃，最后几块都是我捞的。","肉上得快，空盘也收得勤。桌子不算大，吃起来倒挺舒服。","还是得点个辣锅，连莴笋都涮得这么香。","牛肉丸咬开有汁，第一颗吃急了，后面都老老实实晾一会儿再吃。","一桌人各点各的，最后居然一致觉得那盘笋最好吃。嫩，还特别入味。"],"images":[{"id":"dish-0","src":"./d/0.jpg","alt":"招牌红白鸳鸯锅"},{"id":"dish-1","src":"./d/1.jpg","alt":"川味牛油红锅"},{"id":"dish-2","src":"./d/2.jpg","alt":"浓番茄汤锅"},{"id":"dish-3","src":"./d/3.jpg","alt":"山野菌汤锅"},{"id":"dish-4","src":"./d/4.jpg","alt":"雪花肥牛"},{"id":"dish-5","src":"./d/5.jpg","alt":"嫩切鲜牛肉"},{"id":"dish-6","src":"./d/6.jpg","alt":"鲜切羊肉卷"},{"id":"dish-7","src":"./d/7.jpg","alt":"脆毛肚"},{"id":"dish-8","src":"./d/8.jpg","alt":"手打虾滑"},{"id":"dish-9","src":"./d/9.jpg","alt":"潮汕牛肉丸"},{"id":"dish-10","src":"./d/10.jpg","alt":"鲜虾"},{"id":"dish-11","src":"./d/11.jpg","alt":"菌菇拼盘"},{"id":"dish-12","src":"./d/12.jpg","alt":"鲜切藕片"},{"id":"dish-13","src":"./d/13.jpg","alt":"娃娃菜"},{"id":"dish-14","src":"./d/14.jpg","alt":"土豆片"},{"id":"dish-15","src":"./d/15.jpg","alt":"冻豆腐"},{"id":"dish-16","src":"./d/16.jpg","alt":"响铃卷"},{"id":"dish-17","src":"./d/17.jpg","alt":"现炸小酥肉"},{"id":"dish-18","src":"./d/18.jpg","alt":"红糖糍粑"},{"id":"dish-19","src":"./d/19.jpg","alt":"红糖冰粉"}]}</script>
+<script src="./gallery.js?v=2" defer></script>
 </html>

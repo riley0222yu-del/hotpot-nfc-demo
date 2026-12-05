@@ -72,6 +72,14 @@ figure img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; bo
 .choices [aria-pressed="true"] { border-color: #17644d; }
 .choices [aria-pressed="true"] span { background: #17644d; color: white; }
 .picker button:disabled { cursor: default; }
+.choices img { background: #edf3f0; }
+.choices .preview-missing img { visibility: hidden; }
+.choices .preview-missing::after {
+  content: "图片加载失败"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: #456157; font-size: .75rem;
+}
+#startup, #preview-status { margin-bottom: 12px; }
+#preview-status button { width: auto; }
 .picker .pick-actions {
   position: sticky; top: 0; z-index: 1; background: white; padding-block: 8px;
   justify-content: flex-end; flex-wrap: wrap; border-bottom: 1px solid #d4e2da;

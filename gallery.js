@@ -22,9 +22,9 @@ function draw() {
     const figure = document.createElement("figure");
     const img = new Image();
     img.src=p.src;
-    img.alt="店铺配图 " + (i+1);
+    img.alt=p.alt || "店铺配图 " + (i+1);
     const a=document.createElement("a");
-    const extension=p.src.startsWith("data:image/webp;")?"webp":"jpg";
+    const extension=(p.src.startsWith("data:image/webp;") || p.src.endsWith(".webp"))?"webp":"jpg";
     a.textContent="保存图片"; a.href=p.src; a.download="shop-"+p.id+"."+extension;
     const caption=document.createElement("figcaption");
     caption.append(a); figure.append(img,caption); return figure;

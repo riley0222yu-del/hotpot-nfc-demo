@@ -41,14 +41,13 @@ async function start(){
   const secret=location.hash.slice(1);
   if(!/^[\w-]{43}$/.test(secret))throw Error("请使用完整测试链接打开，包括 # 后面的部分。");
   const raw=Uint8Array.from(atob(secret.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
-  const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt","encrypt"]);
+  const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
   const publishedGallery=JSON.parse($("gallery-data").textContent);
   const bytes=Uint8Array.from(atob(publishedGallery),c=>c.charCodeAt(0));
   const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12)},key,bytes.slice(12));
   data=JSON.parse(new TextDecoder().decode(plain));
-  $("shop").value=data.name;$("lines").value=data.copy.join("\n");
   $("content").hidden=$("draw").hidden=false;
-  draw();gallery();
+  draw();
 }
 start().catch(e=>{ $("info").textContent=e.name==="OperationError"?"链接不匹配，请检查完整测试链接。":e.message; });
 

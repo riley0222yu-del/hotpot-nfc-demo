@@ -1,4 +1,4 @@
-import { downloadImages } from "./download-images.js";
+import { downloadImages, preloadImage } from "./download-images.js?v=7";
 
 const $ = id => document.getElementById(id);
 const selectedIds = new Set();
@@ -45,7 +45,10 @@ function preparePicker() {
     tile.append(thumb, check);
     tile.onclick = () => {
       const id = tile.dataset.photoId;
-      if (!selectedIds.delete(id)) selectedIds.add(id);
+      if (!selectedIds.delete(id)) {
+        selectedIds.add(id);
+        preloadImage(photo.src);
+      }
       updatePicker();
     };
     return tile;
@@ -59,16 +62,16 @@ $("clear-picks").onclick = () => {
   updatePicker();
 };
 $("download-picks").onclick = async () => {
-  const sources = data.images.filter(photo => selectedIds.has(String(photo.id))).map(photo => photo.preview || photo.src);
+  const sources = data.images.filter(photo => selectedIds.has(String(photo.id))).map(photo => photo.src);
   if (!sources.length || downloading) return;
   downloading = true;
   updatePicker("正在准备下载…");
   let message;
   try {
-    await downloadImages(sources, complete => updatePicker(`正在打包 ${complete} / ${sources.length} 张`));
+    await downloadImages(sources, complete => updatePicker(`清晰图片已就绪 ${complete} / ${sources.length} 张`));
     message = "已生成 ZIP，请查看浏览器下载记录。";
   } catch {
-    message = "图片下载失败，请重试。";
+    message = "部分清晰图片未能下载。已保留选择，请重试。";
   } finally {
     downloading = false;
     updatePicker(message);

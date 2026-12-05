@@ -27,7 +27,7 @@ function showPhotos(photos) {
   $("pictures").replaceChildren(...photos.map((p,i)=>{
     const figure = document.createElement("figure");
     const img = new Image();
-    img.src=p.src;
+    img.src=p.preview || p.src;
     img.alt=p.alt || "店铺配图 " + (i+1);
     const a=document.createElement("a");
     const extension=(p.src.startsWith("data:image/webp;") || p.src.endsWith(".webp"))?"webp":"jpg";
@@ -59,7 +59,7 @@ function preparePicker() {
       const thumb = document.createElement("img");
       thumb.alt = "";
       thumb.loading = "lazy";
-      thumb.src = /^\.\/d\/\d+\.jpg$/.test(photo.src) ? photo.src.replace(".jpg", "-small.jpg") : photo.src;
+      thumb.src = photo.preview || photo.src;
       const check = document.createElement("span");
       check.textContent = "✓";
       check.setAttribute("aria-hidden", "true");

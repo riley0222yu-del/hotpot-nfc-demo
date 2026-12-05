@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>店铺评价演示</title>
+<link rel="stylesheet" href="./style.css">
+<main class="guest" id="visitor">
+<header><span class="accent"></span><div class="section-title"><h1 id="title">店铺评价演示</h1><button hidden id="draw" class="secondary redraw">换一组</button></div></header>
+<p id="info" role="status">正在打开测试页…</p>
+<div id="content" hidden>
+<section class="card"><h2>评价示例</h2><p class="review" id="review"></p><p class="hint">演示文案，请按真实体验修改。</p><button id="copy">复制文案</button></section>
+<section class="card"><div class="section-title"><h2>店铺配图</h2><span id="count"></span></div><div id="pictures" class="photos"></div></section>
+<a href="#" class="admin-entry" id="entry">后台管理</a>
+</div>
+</main>
+<main class="admin" hidden id="panel">
+<header class="admin-header"><h1>后台管理</h1><button class="secondary" id="preview">预览修改</button></header>
+<p class="hint">修改后可先预览。发布到 GitHub 后，其他设备刷新即可看到新版。</p>
+<fieldset id="editor">
+<section class="card"><label for="shop">店铺名称</label><input id="shop" maxlength="70"></section>
+<section class="card"><div class="section-title"><h2>图片库</h2><span id="total"></span></div>
+<p class="hint">可一次替换整库，也可以逐张更换。最多 20 张 JPG、PNG 或 WebP，每张最多 4 MB。</p>
+<button id="replace">替换整库</button> <button class="secondary" id="append">添加图片</button>
+<input type="file" id="files" hidden accept="image/jpeg,image/png,image/webp">
+<ul id="gallery" class="gallery"></ul></section>
+<section class="card"><label for="lines">文案库</label><p class="hint">共 30 条，每行一条，每条最多 300 字。</p><textarea id="lines" rows="12"></textarea></section>
+<section class="card"><h2>发布修改</h2>
+<p class="hint">用 GitHub 账号上传更新文件，或用本项目专用令牌直接发布。持有测试链接的人能查看图文及其历史版本。</p>
+<button id="export">下载加密更新文件</button>
+<p class="status"><a href="https://github.com/riley0222yu-del/hotpot-nfc-demo/upload/main" rel="noreferrer" target="_blank">打开 GitHub 上传</a> · 上传并覆盖 shop.bin，点 Commit changes。</p>
+<details><summary>使用 GitHub 令牌直接发布</summary>
+<p class="hint"><a href="https://github.com/settings/personal-access-tokens/new?name=Hotpot-demo&amp;contents=write" target="_blank" rel="noreferrer">创建细粒度令牌</a>，只选 hotpot-nfc-demo 仓库，Contents 设为读写。令牌仅用于本次发布。</p>
+<label for="token">项目令牌</label><input id="token" type="password" autocomplete="off">
+<button id="publish">发布到 GitHub</button></details>
+<p class="status" role="status" id="message"></p></section></fieldset>
+</main>
+<script src="./app.js" defer></script>
+</html>

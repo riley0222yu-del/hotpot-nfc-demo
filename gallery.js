@@ -4,10 +4,11 @@ let data;
 let lastCopy;
 let downloading = false;
 let downloadModule, downloadTools;
+let zipUrl;
 try { lastCopy = sessionStorage.getItem("hotpot-last-copy"); } catch {}
 
 function getDownloadModule() {
-  downloadModule ??= import("./download-images.js?v=9").then(module => {
+  downloadModule ??= import("./download-images.js?v=10").then(module => {
     downloadTools = module;
     return module;
   }).catch(error => {
@@ -15,6 +16,31 @@ function getDownloadModule() {
     throw error;
   });
   return downloadModule;
+}
+
+function refreshDownloadLinks() {
+  if (zipUrl) {
+    URL.revokeObjectURL(zipUrl);
+    zipUrl = undefined;
+    $("zip-link").hidden = true;
+    $("zip-link").removeAttribute("href");
+  }
+  const picked = data.images.filter(photo => selectedIds.has(String(photo.id)));
+  const single = $("single-download");
+  single.hidden = picked.length !== 1;
+  $("download-picks").hidden = picked.length === 1;
+  if (picked.length === 1) single.href = picked[0].src;
+  else single.removeAttribute("href");
+
+  $("original-links").hidden = picked.length === 0;
+  $("originals").replaceChildren(...picked.map(photo => {
+    const link = document.createElement("a");
+    link.href = photo.src;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = photo.alt || `图片 ${data.images.indexOf(photo) + 1}`;
+    return link;
+  }));
 }
 
 function drawCopy() {
@@ -130,6 +156,7 @@ function preparePicker() {
         selectedIds.add(id);
         getDownloadModule().then(({ preloadImage }) => preloadImage(photo.src)).catch(() => {});
       }
+      refreshDownloadLinks();
       updatePicker();
     };
     return tile;
@@ -141,6 +168,7 @@ function preparePicker() {
 
 $("clear-picks").onclick = () => {
   selectedIds.clear();
+  refreshDownloadLinks();
   updatePicker();
 };
 $("save-images").hidden = typeof navigator.share !== "function" || typeof navigator.canShare !== "function";
@@ -165,7 +193,7 @@ $("save-images").onclick = async () => {
       ? "图片已就绪，再点一次「保存到手机」。"
       : "部分图片未能加载，已保留选择，请重试。";
   } catch (error) {
-    if (error.name !== "AbortError") message = "这个浏览器暂时无法直接保存，请用 ZIP 下载。";
+    if (error.name !== "AbortError") message = "这个浏览器没有提供直接保存。可以打开原图后长按保存。";
   } finally {
     downloading = false;
     updatePicker(message);
@@ -178,9 +206,15 @@ $("download-picks").onclick = async () => {
   updatePicker("正在准备下载…");
   let message;
   try {
-    const { downloadImages } = await getDownloadModule();
-    await downloadImages(sources, complete => updatePicker(`清晰图片已就绪 ${complete} / ${sources.length} 张`));
-    message = "已生成 ZIP，请查看浏览器下载记录。";
+    const { downloadImages, zipFilename } = await getDownloadModule();
+    const url = await downloadImages(sources, complete => updatePicker(`清晰图片已就绪 ${complete} / ${sources.length} 张`));
+    if (zipUrl) URL.revokeObjectURL(zipUrl);
+    zipUrl = url;
+    const link = $("zip-link");
+    link.href = url;
+    link.download = zipFilename;
+    link.hidden = false;
+    message = "ZIP 已就绪，未开始下载时可点下方链接。";
   } catch {
     message = "部分清晰图片未能下载。已保留选择，请重试。";
   } finally {

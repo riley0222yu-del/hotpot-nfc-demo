@@ -5,18 +5,20 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' data:; base-uri 'none'; form-action 'none'">
-<script type="module" src="./gallery.js?v=9"></script>
+<script type="module" src="./gallery.js?v=10"></script>
 <title>店铺评价演示</title>
-<link rel="stylesheet" href="./style.css?v=9">
+<link rel="stylesheet" href="./style.css?v=10">
 <main class="guest" id="visitor">
 <header><span class="accent"></span><div class="section-title"><h1 id="title">店铺评价演示</h1><button hidden id="draw" class="secondary redraw">换条文案</button></div></header>
-<div id="startup"><p id="info" role="status">正在打开图库…</p><p class="hint">如果一直停在这里，可以<a href="?v=gallery9">重新打开图库</a>。</p></div>
+<div id="startup"><p id="info" role="status">正在打开图库…</p><p class="hint">如果一直停在这里，可以<a href="?v=gallery10">重新打开图库</a>。</p></div>
 <div id="content" hidden>
 <section class="card"><h2>评价示例</h2><p class="review" id="review"></p><p class="hint">演示文案，请按真实体验修改。</p><button id="copy">复制文案</button></section>
-<section class="card"><div class="section-title"><h2>店铺配图</h2><span id="count"></span></div><p class="hint">勾选后保存图片。火锅示例图由 AI 生成。</p>
+<section class="card"><div class="section-title"><h2>店铺配图</h2><span id="count"></span></div><p class="hint">保存到相册时，请在系统菜单里选「保存图片」，或打开原图后长按保存。火锅示例图由 AI 生成。</p>
 <div id="picker" class="picker">
-<div class="pick-actions"><p id="selection-status" role="status">还未选择图片</p><button type="button" class="secondary" id="clear-picks" disabled>清空</button><button type="button" id="save-images" hidden disabled>保存到手机</button><button type="button" id="download-picks" class="secondary" disabled>下载 ZIP</button></div>
+<div class="pick-actions"><p id="selection-status" role="status">还未选择图片</p><button type="button" class="secondary" id="clear-picks" disabled>清空</button><button type="button" id="save-images" hidden disabled>保存到手机</button><a class="download-link" id="single-download" download hidden>下载单张图片</a><button type="button" id="download-picks" class="secondary" disabled>下载 ZIP</button></div>
 <div id="preview-status" hidden><p class="hint" id="preview-message" role="status"></p><button type="button" class="secondary" id="retry-previews">重试缩略图</button></div>
+<a id="zip-link" class="download-link" hidden>点这里下载 ZIP</a>
+<details id="original-links" hidden><summary>逐张打开原图</summary><p class="hint">打开图片后，在手机上长按图片，查看保存选项。</p><div id="originals" class="originals"></div></details>
 <div id="choices" class="choices"></div>
 </div></section>
 <a href="https://shop-review-materials.plaidbutton8.chatgpt.site/admin" class="admin-entry" id="entry">后台管理</a>

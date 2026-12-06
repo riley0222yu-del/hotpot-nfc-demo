@@ -90,3 +90,7 @@ figure img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; bo
   .pick-actions button { padding-inline: 10px; }
   .pick-actions p { flex-basis: 100px; }
 }
+.download-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 12px; border: 1px solid #b3ccbf; border-radius: 10px; font-weight: 650; }
+#original-links, .original-links { margin-block: 10px; }
+.originals { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-block: 8px; }
+.originals a { padding-block: 6px; }

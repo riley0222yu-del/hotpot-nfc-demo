@@ -5,17 +5,17 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' data:; base-uri 'none'; form-action 'none'">
-<script type="module" src="./gallery.js?v=8"></script>
+<script type="module" src="./gallery.js?v=9"></script>
 <title>店铺评价演示</title>
-<link rel="stylesheet" href="./style.css?v=8">
+<link rel="stylesheet" href="./style.css?v=9">
 <main class="guest" id="visitor">
 <header><span class="accent"></span><div class="section-title"><h1 id="title">店铺评价演示</h1><button hidden id="draw" class="secondary redraw">换条文案</button></div></header>
-<div id="startup"><p id="info" role="status">正在打开图库…</p><p class="hint">如果一直停在这里，可以<a href="?v=gallery8">重新打开图库</a>。</p></div>
+<div id="startup"><p id="info" role="status">正在打开图库…</p><p class="hint">如果一直停在这里，可以<a href="?v=gallery9">重新打开图库</a>。</p></div>
 <div id="content" hidden>
 <section class="card"><h2>评价示例</h2><p class="review" id="review"></p><p class="hint">演示文案，请按真实体验修改。</p><button id="copy">复制文案</button></section>
-<section class="card"><div class="section-title"><h2>店铺配图</h2><span id="count"></span></div><p class="hint">点击勾选图片，再一键下载为 ZIP。火锅示例图由 AI 生成。</p>
+<section class="card"><div class="section-title"><h2>店铺配图</h2><span id="count"></span></div><p class="hint">勾选后保存图片。火锅示例图由 AI 生成。</p>
 <div id="picker" class="picker">
-<div class="pick-actions"><p id="selection-status" role="status">还未选择图片</p><button type="button" class="secondary" id="clear-picks" disabled>清空</button><button type="button" id="download-picks" disabled>一键下载</button></div>
+<div class="pick-actions"><p id="selection-status" role="status">还未选择图片</p><button type="button" class="secondary" id="clear-picks" disabled>清空</button><button type="button" id="save-images" hidden disabled>保存到手机</button><button type="button" id="download-picks" class="secondary" disabled>下载 ZIP</button></div>
 <div id="preview-status" hidden><p class="hint" id="preview-message" role="status"></p><button type="button" class="secondary" id="retry-previews">重试缩略图</button></div>
 <div id="choices" class="choices"></div>
 </div></section>

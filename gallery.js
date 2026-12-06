@@ -3,11 +3,14 @@ const selectedIds = new Set();
 let data;
 let lastCopy;
 let downloading = false;
-let downloadModule;
+let downloadModule, downloadTools;
 try { lastCopy = sessionStorage.getItem("hotpot-last-copy"); } catch {}
 
 function getDownloadModule() {
-  downloadModule ??= import("./download-images.js?v=7").catch(error => {
+  downloadModule ??= import("./download-images.js?v=9").then(module => {
+    downloadTools = module;
+    return module;
+  }).catch(error => {
     downloadModule = undefined;
     throw error;
   });
@@ -27,6 +30,7 @@ function updatePicker(message) {
     selectedIds.size ? `已选择 ${selectedIds.size} 张` : "还未选择图片"
   );
   $("download-picks").disabled = downloading || selectedIds.size === 0;
+  $("save-images").disabled = downloading || selectedIds.size === 0;
   $("clear-picks").disabled = downloading || selectedIds.size === 0;
   for (const tile of $("choices").children) {
     tile.disabled = downloading;
@@ -139,8 +143,36 @@ $("clear-picks").onclick = () => {
   selectedIds.clear();
   updatePicker();
 };
+$("save-images").hidden = typeof navigator.share !== "function" || typeof navigator.canShare !== "function";
+function selectedSources() {
+  return data.images.filter(photo => selectedIds.has(String(photo.id))).map(photo => photo.src);
+}
+$("save-images").onclick = async () => {
+  const sources = selectedSources();
+  if (!sources.length || downloading) return;
+  downloading = true;
+  let message;
+  try {
+    const action = downloadTools?.openImageSaveMenu(sources);
+    if (action) {
+      updatePicker("请在系统菜单里选择保存图片或存到文件。");
+      await action;
+      return;
+    }
+    updatePicker("正在准备清晰图片…");
+    const module = await getDownloadModule();
+    message = await module.prepareImages(sources)
+      ? "图片已就绪，再点一次「保存到手机」。"
+      : "部分图片未能加载，已保留选择，请重试。";
+  } catch (error) {
+    if (error.name !== "AbortError") message = "这个浏览器暂时无法直接保存，请用 ZIP 下载。";
+  } finally {
+    downloading = false;
+    updatePicker(message);
+  }
+};
 $("download-picks").onclick = async () => {
-  const sources = data.images.filter(photo => selectedIds.has(String(photo.id))).map(photo => photo.src);
+  const sources = selectedSources();
   if (!sources.length || downloading) return;
   downloading = true;
   updatePicker("正在准备下载…");
